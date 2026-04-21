@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Résumé · Sofiia Pshenychna</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/custom.css" rel="stylesheet">
+
+    <style>
+        body { padding-top: 4.5rem; background-color: #f8f6f1; }
+
+        .resume-page {
+            max-width: 860px;
+            margin: 3rem auto 4rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.09);
+            padding: 3.5rem 3.5rem 4rem;
+        }
+
+        .resume-top-bar {
+            border-bottom: 3px solid #C9A43D;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .resume-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a2a5e;
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .resume-contact {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .resume-contact a { color: #C9A43D; font-weight: 600; }
+
+        .section-bar {
+            background: #1a2a5e;
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.45rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .entry-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .entry-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a2a5e;
+        }
+
+        .entry-date {
+            font-size: 0.82rem;
+            color: #9ca3af;
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        .entry-org {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #C9A43D;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .entry-block {
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #f0ede8;
+        }
+
+        .entry-block:last-child { border-bottom: none; margin-bottom: 0; }
+
+        .entry-block ul {
+            padding-left: 1.25rem;
+            margin-bottom: 0;
+        }
+
+        .entry-block ul li {
+            font-size: 0.92rem;
+            color: #374151;
+            margin-bottom: 0.3rem;
+            line-height: 1.6;
+        }
+
+        .entry-block p {
+            font-size: 0.92rem;
+            color: #374151;
+            margin-bottom: 0;
+            max-width: 100%;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #1a2a5e;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 0.2rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.2rem;
+        }
+
+        .skill-tag.accent {
+            background: #1a2a5e;
+            color: #fff;
+            border-color: #1a2a5e;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #1a2a5e;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.65rem 1.5rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(26,42,94,0.3);
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+
+        .print-btn:hover { background: #c9a43d; color: #1a2a5e; }
+
+        @media (max-width: 600px) {
+            .resume-page { padding: 2rem 1.5rem; margin: 1rem; }
+            .resume-name { font-size: 2.2rem; }
+        }
+
+        @media print {
+            body { padding-top: 0; background: white; }
+            .resume-page { box-shadow: none; margin: 0; border-radius: 0; padding: 1.5rem; }
+            .resume-print-nav, .print-btn { display: none !important; }
+            .section-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top resume-print-nav"
+         style="background-color: #1a2a5e; border-bottom: 2px solid #C9A43D;">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="index.html" style="font-family:'Cormorant Garamond',serif; font-size:1.1rem;">
+                <i class="fas fa-arrow-left me-2" style="font-size:0.8rem;"></i>Sofiia Pshenychna
+            </a>
+            <div class="ms-auto d-flex gap-3">
+                <a class="nav-link text-white" href="index.html" style="font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:700;">Home</a>
+                <a class="nav-link" href="scratch.html" style="font-size:0.82rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; color:#C9A43D;">My Journey</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Resume Container -->
+    <div class="resume-page">
+
+        <!-- Header -->
+        <div class="resume-top-bar">
+            <div class="resume-name">Sofiia Pshenychna</div>
+            <div class="resume-contact mt-2">
+                <i class="fas fa-phone me-1"></i><a href="tel:+13855809683">+1 385 580 96 83</a>
+                &nbsp;&nbsp;
+                <i class="fas fa-envelope me-1"></i><a href="mailto:sofipshenyhna@gmail.com">sofipshenyhna@gmail.com</a>
+                &nbsp;&nbsp;
+                <i class="fas fa-map-marker-alt me-1"></i>Provo, Utah
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section-bar"><i class="fas fa-graduation-cap me-2"></i>Education</div>
+
+        <div class="entry-block">
+            <div class="entry-row">
+                <span class="entry-title">Brigham Young University</span>
+                <span class="entry-date">Sep 2024 – Present</span>
+            </div>
+            <div class="entry-org">Marriott School of Business &nbsp;·&nbsp; Provo, Utah</div>
+            <p>Pre-Business Major</p>
+        </div>
+
+        <div class="entry-block">
+            <div class="entry-row">
+                <span class="entry-title">Cumorah Academy</span>
+                <span class="entry-date">Jan 2022 – Jul 2022</span>
+            </div>
+            <div class="entry-org">Czech Republic</div>
+            <p>Business and Leadership Course</p>
+        </div>
+
+        <!-- Experience -->
+        <div class="section-bar"><i class="fas fa-briefcase me-2"></i>Experience</div>
+
+        <div class="entry-block">
+            <div class="entry-row">
+                <span class="entry-title">Russia Teaching Assistant</span>
+                <span class="entry-date">Jan 2025 – Present</span>
+            </div>
+            <div class="entry-org">Brigham Young University &nbsp;·&nbsp; Provo, Utah</div>
+            <ul>
+                <li>Taught and explained complex language concepts clearly through one-on-one instruction</li>
+                <li>Collaborated with faculty and students, enhancing teamwork, reliability, and professional communication</li>
+                <li>Held regular office hours providing personalized support, building strong interpersonal skills</li>
+            </ul>
+        </div>
+
+        <div class="entry-block">
+            <div class="entry-row">
+                <span class="entry-title">Social Media Leader</span>
+                <span class="entry-date">Jul 2023 – Mar 2024</span>
+            </div>
+            <div class="entry-org">The Church of Jesus Christ of Latter-day Saints &nbsp;·&nbsp; Czech Republic / Slovakia</div>
+            <ul>
+                <li>Led social media advertising efforts by analyzing campaign performance, reporting insights, and guiding a content team</li>
+                <li>Presented to and coached 50+ missionaries on developing effective online communication skills</li>
+                <li>Created and managed all content through Facebook Business Suite</li>
+            </ul>
+        </div>
+
+        <div class="entry-block">
+            <div class="entry-row">
+                <span class="entry-title">Manager</span>
+                <span class="entry-date">Aug 2019 – Aug 2022</span>
+            </div>
+            <div class="entry-org">Decoracia &nbsp;·&nbsp; Brovary, Ukraine</div>
+            <ul>
+                <li>Implemented effective marketing strategies that significantly increased sales and customer loyalty</li>
+                <li>Built strong customer relationships through personalized service and product recommendations</li>
+            </ul>
+        </div>
+
+        <!-- Skills -->
+        <div class="section-bar"><i class="fas fa-star me-2"></i>Skills</div>
+
+        <div class="mb-3">
+            <strong style="font-size:0.85rem; color:#1a2a5e; text-transform:uppercase; letter-spacing:0.08em;">Multilingual Communication</strong><br>
+            <span class="skill-tag accent">Ukrainian</span>
+            <span class="skill-tag accent">Russian</span>
+            <span class="skill-tag accent">Czech</span>
+            <span class="skill-tag accent">English</span>
+        </div>
+        <div class="mb-3">
+            <strong style="font-size:0.85rem; color:#1a2a5e; text-transform:uppercase; letter-spacing:0.08em;">Technical Tools</strong><br>
+            <span class="skill-tag">Canva</span>
+            <span class="skill-tag">Facebook Business Suite</span>
+            <span class="skill-tag">Microsoft Excel</span>
+        </div>
+        <div class="mb-0">
+            <strong style="font-size:0.85rem; color:#1a2a5e; text-transform:uppercase; letter-spacing:0.08em;">Soft Skills</strong><br>
+            <span class="skill-tag">Quick Learner &amp; Adaptable</span>
+            <span class="skill-tag">Team Collaboration</span>
+            <span class="skill-tag">Audience Insight &amp; Empathy</span>
+            <span class="skill-tag">Customer Relations</span>
+        </div>
+
+        <!-- Service -->
+        <div class="section-bar"><i class="fas fa-hands-helping me-2"></i>Service</div>
+
+        <div class="entry-block">
+            <div class="entry-row">
+                <span class="entry-title">Missionary</span>
+                <span class="entry-date">Sep 2022 – Apr 2024</span>
+            </div>
+            <div class="entry-org">The Church of Jesus Christ of Latter-day Saints &nbsp;·&nbsp; Czech Republic</div>
+            <ul>
+                <li>Engaged in social projects including language teaching, food drives, and community programs</li>
+                <li>Coordinated meetings with interested people and congregational members</li>
+            </ul>
+        </div>
+
+    </div><!-- /.resume-page -->
+
+    <!-- Print button -->
+    <a class="print-btn" onclick="window.print()">
+        <i class="fas fa-print me-1"></i> Print / Save PDF
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

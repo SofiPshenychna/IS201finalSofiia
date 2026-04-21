@@ -1,0 +1,322 @@
+/* custom.css — Sofiia Pshenychna Personal Website */
+:root {
+    --navy: #1a2a5e;
+    --navy-light: #2d4a9e;
+    --gold: #c9a43d;
+    --cream: #f8f6f1;
+    --text: #2d3748;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+}
+
+/* ===== GLOBAL ===== */
+body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    background-color: #fff;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+a { transition: color 0.2s; }
+
+/* ===== SIDEBAR NAVIGATION ===== */
+#sideNav {
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 17rem;
+    height: 100vh;
+    background: linear-gradient(180deg, var(--navy) 0%, #0d1a3e 100%);
+    padding: 1.25rem;
+    z-index: 1000;
+    border-right: 3px solid var(--gold);
+}
+
+#sideNav .navbar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 0;
+}
+
+#sideNav .navbar-brand .img-profile {
+    width: 9rem;
+    height: 9rem;
+    object-fit: cover;
+    border: 4px solid var(--gold);
+    box-shadow: 0 0 0 6px rgba(201,164,61,0.2);
+    transition: transform 0.3s;
+}
+
+#sideNav .navbar-brand .img-profile:hover {
+    transform: scale(1.04);
+}
+
+#sideNav .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-top: 0.75rem;
+    letter-spacing: 0.03em;
+}
+
+#sideNav .brand-title {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+}
+
+#sideNav .navbar-collapse {
+    display: flex !important;
+    align-items: flex-start;
+    flex-grow: 1;
+    width: 100%;
+}
+
+#sideNav .navbar-collapse .navbar-nav {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.1rem;
+}
+
+#sideNav .nav-link {
+    color: rgba(255,255,255,0.65) !important;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.6rem 0.5rem !important;
+    border-left: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s, padding-left 0.2s;
+}
+
+#sideNav .nav-link:hover,
+#sideNav .nav-link.active {
+    color: var(--gold) !important;
+    border-left-color: var(--gold);
+    padding-left: 1rem !important;
+}
+
+#sideNav .social-sidebar {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+#sideNav .social-sidebar a {
+    color: rgba(255,255,255,0.5);
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+#sideNav .social-sidebar a:hover {
+    color: var(--gold);
+}
+
+/* Mobile navbar */
+@media (max-width: 991.98px) {
+    #sideNav {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 0.75rem 1.25rem;
+        border-right: none;
+        border-bottom: 3px solid var(--gold);
+    }
+
+    #sideNav .navbar-brand {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 0;
+    }
+
+    #sideNav .navbar-brand .img-profile {
+        width: 3rem;
+        height: 3rem;
+        margin-right: 0.75rem;
+    }
+
+    #sideNav .brand-name { margin-top: 0; font-size: 1rem; }
+    #sideNav .brand-title { display: none; }
+    #sideNav .social-sidebar { display: none; }
+    #sideNav .navbar-collapse { margin-top: 1rem; }
+
+    #sideNav .navbar-collapse .navbar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    #sideNav .nav-link {
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: 0.4rem 0.75rem !important;
+    }
+
+    #sideNav .nav-link:hover {
+        border-left-color: transparent;
+        border-bottom-color: var(--gold);
+        padding-left: 0.75rem !important;
+    }
+}
+
+/* ===== MAIN CONTENT ===== */
+@media (min-width: 992px) {
+    body { padding-left: 17rem; }
+}
+
+/* ===== RESUME SECTIONS ===== */
+.resume-section {
+    padding: 5rem 3rem;
+    border-bottom: 1px solid var(--border);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.resume-section-content { width: 100%; }
+
+section#about {
+    background: linear-gradient(135deg, var(--cream) 0%, #fff 60%);
+}
+
+h1.name-heading {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+}
+
+h1.name-heading span { color: var(--navy); }
+
+.subheading {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+}
+
+h2.section-heading {
+    font-size: 2.4rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--gold);
+    display: inline-block;
+}
+
+/* Experience cards */
+.exp-card {
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.exp-card:hover {
+    transform: translateX(4px);
+    box-shadow: 4px 4px 20px rgba(0,0,0,0.07);
+}
+
+.exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.1rem;
+}
+
+.exp-company {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+}
+
+.exp-date {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 0.75rem;
+}
+
+.exp-card p, .exp-card ul {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.exp-card ul { padding-left: 1.25rem; }
+.exp-card ul li { margin-bottom: 0.25rem; }
+
+/* Skills */
+.skill-pill {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin: 0.3rem;
+}
+
+.skill-pill.gold { background: var(--gold); color: var(--navy); }
+
+/* ===== SOCIAL ICONS ===== */
+.social-icons { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.social-icon:hover {
+    background: var(--gold);
+    color: var(--navy);
+    transform: translateY(-3px);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 3px; }
+
+/* ===== UTILITY ===== */
+.text-gold { color: var(--gold) !important; }
+.text-navy { color: var(--navy) !important; }
+.lead { font-size: 1.05rem; line-height: 1.8; color: #4a5568; }
+hr.divider { border-color: var(--gold); border-width: 2px; max-width: 4rem; margin: 1.5rem 0; }

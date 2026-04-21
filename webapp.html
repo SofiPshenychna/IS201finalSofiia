@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Quiz · Sofiia's App</title>
+    <style>
+        /* ===== ALL STYLES IN ONE PAGE ===== */
+        :root {
+            --navy:       #1a2a5e;
+            --navy-mid:   #2d4a9e;
+            --wine:       #6B2737;
+            --gold:       #C9A43D;
+            --gold-light: #f0d07a;
+            --cream:      #F5F0E8;
+            --green:      #1B6B3A;
+            --green-bg:   #E8F5EE;
+            --red:        #9B2335;
+            --red-bg:     #FDECEA;
+            --gray:       #f3f4f6;
+            --text:       #1f2937;
+            --muted:      #6b7280;
+            --white:      #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, var(--navy) 0%, #0d1a3e 60%, var(--wine) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem 3rem;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover { color: var(--white); }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.4rem;
+        }
+
+        header p {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.92rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* ===== FLAGS STRIP ===== */
+        .flags {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            font-size: 1.6rem;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 2.25rem 2.5rem;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.35),
+                        0 0 0 1px rgba(255,255,255,0.06);
+        }
+
+        /* ===== SCORE BAR ===== */
+        .score-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .score-bar .label {
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .score-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: var(--gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1.75rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--navy), var(--gold));
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        /* ===== QUESTION AREA ===== */
+        .question-area {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .lang-badge {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.25rem 1rem;
+            border-radius: 25px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .question-word {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: 0.02em;
+            margin-bottom: 0.3rem;
+            line-height: 1.1;
+        }
+
+        .question-hint {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* ===== OPTIONS GRID ===== */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .option-btn {
+            background: var(--cream);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 1rem 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.18s;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--navy);
+            background: #EEF2FF;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26,42,94,0.12);
+        }
+
+        .option-btn.correct {
+            background: var(--green-bg);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .option-btn.wrong {
+            background: var(--red-bg);
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .option-btn:disabled { cursor: default; transform: none; box-shadow: none; }
+
+        /* ===== FEEDBACK ===== */
+        .feedback {
+            text-align: center;
+            min-height: 1.75rem;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            transition: opacity 0.2s;
+        }
+
+        .feedback.correct { color: var(--green); }
+        .feedback.wrong    { color: var(--red); }
+
+        /* ===== NEXT BUTTON ===== */
+        .next-btn {
+            display: none;
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .next-btn:hover    { background: var(--navy-mid); }
+        .next-btn:active   { transform: scale(0.98); }
+
+        /* ===== RESULTS CARD ===== */
+        .results-card {
+            display: none;
+            text-align: center;
+        }
+
+        .results-emoji { font-size: 3.5rem; margin-bottom: 0.5rem; }
+
+        .results-card h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .big-score {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            margin: 0.75rem 0;
+        }
+
+        .result-msg {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .restart-btn {
+            background: var(--wine);
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            padding: 0.9rem 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: block;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .restart-btn:hover { background: #9c3d47; }
+
+        .results-back-link {
+            display: block;
+            color: var(--navy);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .results-back-link:hover { color: var(--gold); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            color: rgba(255,255,255,0.35);
+            font-size: 0.75rem;
+            margin-top: 1.75rem;
+            text-align: center;
+            letter-spacing: 0.08em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .card { padding: 1.75rem 1.5rem; border-radius: 14px; }
+            .question-word { font-size: 2.2rem; }
+            .options-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+            .option-btn { font-size: 0.9rem; padding: 0.85rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="scratch.html" class="back-link">← Back to My Journey</a>
+        <h1>🌍 Language Quiz</h1>
+        <p>How well do you know Ukrainian, Russian &amp; Czech?</p>
+        <div class="flags">🇺🇦 🇷🇺 🇨🇿 🇬🇧</div>
+    </header>
+
+    <!-- Quiz Card -->
+    <div class="card" id="quiz-card">
+        <div class="score-bar">
+            <div class="label">Question <span id="q-num">1</span> / <span id="q-total">10</span></div>
+            <div class="score-value">Score: <span id="score">0</span></div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+        </div>
+        <div class="question-area">
+            <div class="lang-badge" id="lang-badge">English</div>
+            <div class="question-word" id="question-word">Hello</div>
+            <div class="question-hint" id="question-hint">Select the Ukrainian translation</div>
+        </div>
+        <div class="options-grid" id="options-grid"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card results-card" id="results-card">
+        <div class="results-emoji" id="result-emoji">🎉</div>
+        <h2>Quiz Complete!</h2>
+        <div class="big-score" id="final-score">8 / 10</div>
+        <p class="result-msg" id="result-msg">Great work!</p>
+        <button class="restart-btn" onclick="restartQuiz()">Play Again</button>
+        <a href="scratch.html" class="results-back-link">← Back to My Journey</a>
+    </div>
+
+    <footer>Sofiia Pshenychna · BYU IS 201 · Language Quiz App</footer>
+
+    <script>
+        // ===== VOCABULARY DATA =====
+        // Each word has: English, Ukrainian (uk), Russian (ru), Czech (cs)
+        const vocab = [
+            { en:"Hello",       uk:"Привіт",     ru:"Привет",     cs:"Ahoj"      },
+            { en:"Thank you",   uk:"Дякую",      ru:"Спасибо",    cs:"Děkuji"    },
+            { en:"Beautiful",   uk:"Гарний",     ru:"Красивый",   cs:"Krásný"    },
+            { en:"Friend",      uk:"Друг",       ru:"Друг",       cs:"Přítel"    },
+            { en:"Water",       uk:"Вода",       ru:"Вода",       cs:"Voda"      },
+            { en:"Love",        uk:"Кохання",    ru:"Любовь",     cs:"Láska"     },
+            { en:"Home",        uk:"Дім",        ru:"Дом",        cs:"Domov"     },
+            { en:"Book",        uk:"Книга",      ru:"Книга",      cs:"Kniha"     },
+            { en:"Family",      uk:"Сімʼя",      ru:"Семья",      cs:"Rodina"    },
+            { en:"Music",       uk:"Музика",     ru:"Музыка",     cs:"Hudba"     },
+            { en:"City",        uk:"Місто",      ru:"Город",      cs:"Město"     },
+            { en:"Language",    uk:"Мова",       ru:"Язык",       cs:"Jazyk"     },
+            { en:"Work",        uk:"Робота",     ru:"Работа",     cs:"Práce"     },
+            { en:"Time",        uk:"Час",        ru:"Время",      cs:"Čas"       },
+            { en:"Happy",       uk:"Щасливий",   ru:"Счастливый", cs:"Šťastný"   },
+            { en:"Teacher",     uk:"Вчитель",    ru:"Учитель",    cs:"Učitel"    },
+            { en:"Country",     uk:"Країна",     ru:"Страна",     cs:"Země"      },
+            { en:"Heart",       uk:"Серце",      ru:"Сердце",     cs:"Srdce"     },
+            { en:"Journey",     uk:"Подорож",    ru:"Путешествие",cs:"Cesta"     },
+            { en:"Welcome",     uk:"Ласкаво просимо", ru:"Добро пожаловать", cs:"Vítejte" },
+        ];
+
+        const targetLangs = [
+            { key:"uk", name:"Ukrainian", flag:"🇺🇦" },
+            { key:"ru", name:"Russian",   flag:"🇷🇺" },
+            { key:"cs", name:"Czech",     flag:"🇨🇿" },
+        ];
+
+        let questions = [], currentQ = 0, score = 0, answered = false;
+
+        // ===== BUILD 10 RANDOM QUESTIONS =====
+        function buildQuestions() {
+            const shuffled = [...vocab].sort(() => Math.random() - 0.5).slice(0, 10);
+            questions = shuffled.map(word => {
+                const lang = targetLangs[Math.floor(Math.random() * targetLangs.length)];
+                const correct = word[lang.key];
+
+                // 3 distractors from other words (different correct value)
+                const distractors = vocab
+                    .filter(w => w[lang.key] !== correct)
+                    .sort(() => Math.random() - 0.5)
+                    .slice(0, 3)
+                    .map(w => w[lang.key]);
+
+                const options = [...distractors, correct].sort(() => Math.random() - 0.5);
+
+                return { english: word.en, lang, correct, options };
+            });
+        }
+
+        // ===== RENDER A QUESTION =====
+        function loadQuestion() {
+            answered = false;
+            const q = questions[currentQ];
+
+            document.getElementById('q-num').textContent    = currentQ + 1;
+            document.getElementById('q-total').textContent  = questions.length;
+            document.getElementById('score').textContent    = score;
+            document.getElementById('lang-badge').textContent = `${q.lang.flag} ${q.lang.name}`;
+            document.getElementById('question-word').textContent = q.english;
+            document.getElementById('question-hint').textContent =
+                `Select the ${q.lang.name} translation`;
+            document.getElementById('feedback').textContent  = '';
+            document.getElementById('feedback').className    = 'feedback';
+            document.getElementById('next-btn').style.display = 'none';
+
+            // Update progress bar
+            const pct = ((currentQ) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = Math.max(pct, 5) + '%';
+
+            // Render answer buttons
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => checkAnswer(btn, opt, q.correct));
+                grid.appendChild(btn);
+            });
+        }
+
+        // ===== CHECK ANSWER =====
+        function checkAnswer(clickedBtn, selected, correct) {
+            if (answered) return;
+            answered = true;
+
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+            const feedbackEl = document.getElementById('feedback');
+
+            if (selected === correct) {
+                clickedBtn.classList.add('correct');
+                score++;
+                document.getElementById('score').textContent = score;
+                feedbackEl.textContent = '✓ Correct!';
+                feedbackEl.className = 'feedback correct';
+            } else {
+                clickedBtn.classList.add('wrong');
+                feedbackEl.textContent = `✗ The answer was: ${correct}`;
+                feedbackEl.className = 'feedback wrong';
+                // Show correct answer highlighted
+                document.querySelectorAll('.option-btn').forEach(b => {
+                    if (b.textContent === correct) b.classList.add('correct');
+                });
+            }
+
+            document.getElementById('next-btn').style.display = 'block';
+        }
+
+        // ===== NEXT QUESTION =====
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // ===== SHOW RESULTS =====
+        function showResults() {
+            document.getElementById('quiz-card').style.display = 'none';
+            document.getElementById('results-card').style.display = 'block';
+
+            const pct = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = `${score} / ${questions.length}`;
+
+            let emoji = '🙌', msg = '';
+            if (pct === 100) {
+                emoji = '🏆'; msg = "Perfect score! You have a true gift for Slavic languages.";
+            } else if (pct >= 80) {
+                emoji = '🌟'; msg = "Outstanding! Your multilingual skills are impressive.";
+            } else if (pct >= 60) {
+                emoji = '💪'; msg = "Great effort! A little more practice and you'll be there.";
+            } else if (pct >= 40) {
+                emoji = '📚'; msg = "Good start! Keep studying — languages take time and repetition.";
+            } else {
+                emoji = '🌱'; msg = "Every expert was once a beginner. Keep going — you've got this!";
+            }
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-msg').textContent = msg;
+        }
+
+        // ===== RESTART =====
+        function restartQuiz() {
+            score = 0;
+            currentQ = 0;
+            document.getElementById('quiz-card').style.display = 'block';
+            document.getElementById('results-card').style.display = 'none';
+            buildQuestions();
+            loadQuestion();
+        }
+
+        // ===== INIT =====
+        buildQuestions();
+        loadQuestion();
+    </script>
+
+</body>
+</html>
